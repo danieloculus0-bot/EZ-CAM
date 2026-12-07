@@ -22,6 +22,17 @@ The public workbench includes:
 
 **Product direction:** Basic estimating and editable tool inference remain free. A future premium module may save or send real machine programs, but only after verified postprocessors, model-specific machine setup, stock and fixture simulation, and explicit operator review. No premium machine execution or live equipment control exists today.
 
+## PDF-to-production contracts (v0.2)
+
+EZ CAM is the manufacturing-method stage of the Axiom thread: EZ CAD supplies geometry, EZ CAM decides how to make it, EZ Methods routes it, EZstimate costs it, Axiom runs it and BEAN evaluates it. Plans are emitted as `ezcam.process_plan.v1`, hash-linked to the drawing and geometry, with all nine CAM capability slots (feature recognition through machine feedback) declared at their honest current maturity. Every plan is `review_required`; none is released for production.
+
+```powershell
+py -m ezcam.agent --capabilities
+'{"version":1,"operation":"capability_status"}' | py -m ezcam.agent
+```
+
+Architecture, contracts and the CAM maturity roadmap: [docs/PDF_TO_PRODUCTION.md](docs/PDF_TO_PRODUCTION.md).
+
 ## Brake simulation preview
 
 On the [EZ CAM main browser workbench](https://danieloculus0-bot.github.io/EZ-CAM/), choose Bystronic or Accurpress to access the embedded section simulator, sequence search, shared estimate and bend playback without leaving the page. The standalone [brake simulation lab](https://danieloculus0-bot.github.io/EZ-CAM/brake-lab.html) is still available for a dedicated large view. It builds on the Bystronic/Accurpress process-family choices already in EZ CAM; those are unconfigured brand labels, not actual equipment models. [Scope, assumptions and next milestones](docs/BRAKE_SIMULATION.md).
