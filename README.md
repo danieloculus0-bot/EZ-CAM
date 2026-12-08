@@ -68,7 +68,9 @@ This initial facing operation assumes a 3-axis mill, flat raw stock in XY, one f
 
 The application's GUI, geometry adapter, planner and export are separated intentionally so a verified machining engine can replace individual pieces without redesigning the simple interface.
 
-The next critical implementation is true CAD-face selection and swept-tool stock simulation, followed by pocket/profile/drilling operations and controller-specific posting. The longer-term goal is BEAN-powered evidence-backed machining advice and optional Axiom capacity/tooling integration. See [the build plan](docs/PLAN.md) for the implementation sequence and strict confidentiality rules.
+**Drilling and rigid tapping (experimental):** `plan_holes` turns an operator-located hole pattern, operator cutting data and a drawing-stated thread into review-required drill (G81, or G83 peck past 3 x diameter) and rigid-tap (G84, feed = RPM x pitch) operations, with breakout, edge-distance, overlap and thread-engagement checks and a review-only listing. EZ CAM never assumes a thread or cutting data.
+
+The next critical implementation is true CAD-face selection and swept-tool stock simulation, followed by pocket/profile operations and controller-specific posting. The longer-term goal is BEAN-powered evidence-backed machining advice and optional Axiom capacity/tooling integration. See [the build plan](docs/PLAN.md) for the implementation sequence and strict confidentiality rules.
 
 ## Tests
 

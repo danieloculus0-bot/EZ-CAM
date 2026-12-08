@@ -43,6 +43,12 @@ OPERATIONS = [
          "machine": "machine profile object or omitted for generic unconfigured mill",
          "drawing": _DRAWING, "source_sha256": "STEP sha256 or null"},
         ["version", "operation", "plan"], human="BUILD FACING PATH"),
+    _op("plan_holes", "Plan drilling and rigid tapping for one hole pattern as ezcam.process_plan.v1.", "planning",
+        {"part": "{part_number, revision}", "stock": "{width_mm, height_mm, thickness_mm}; XY origin at center",
+         "holes": "[{x_mm, y_mm}]", "drill": "{diameter_mm, point_angle_deg, surface_m_min, feed_mm_rev, "
+         "breakthrough_mm, clearance_mm}", "tap": "omitted, or {designation, major_diameter_mm, pitch_mm, "
+         "surface_m_min, lead_mm}", "machine": "machine profile object or omitted", "drawing": _DRAWING},
+        ["version", "operation", "plan", "listings"], human="DRILL AND TAP HOLE PATTERN"),
     _op("validate_plan", "Check a process plan against every contract rule.", "inspection",
         {"plan": "ezcam.process_plan.v1"}, ["version", "operation", "valid", "errors"], status="qualified"),
     _op("setup_sheet", "Derive the operator setup sheet from a valid plan.", "documentation",
@@ -72,6 +78,10 @@ def manifest() -> dict:
     }
 
 
+_DRILL_KEYS = {"diameter_mm", "point_angle_deg", "surface_m_min", "feed_mm_rev", "breakthrough_mm", "clearance_mm"}
+_TAP_KEYS = {"designation", "major_diameter_mm", "pitch_mm", "surface_m_min", "lead_mm"}
+
+
 def _exact(value: Any, keys: set[str], label: str, required: set[str] | None = None) -> dict:
     if not isinstance(value, dict) or not set(value) <= keys or not (keys if required is None else required) <= set(value):
         raise ValueError(f"{label} must be an object with {sorted(keys)}")
@@ -94,6 +104,19 @@ def execute(request: Any) -> dict:
         return {**receipt, "plan": build_facing_process_plan(
             plan, part_number=part["part_number"], revision=part["revision"],
             machine=body.get("machine") or GENERIC_MILL, drawing=body.get("drawing"))}
+    if operation == "plan_holes" and {"part", "stock", "holes", "drill"} <= set(body) <= {
+            "part", "stock", "holes", "drill", "tap", "machine", "drawing"}:
+        from .holes import plan_holes
+        part = _exact(body["part"], {"part_number", "revision"}, "part")
+        stock = _exact(body["stock"], {"width_mm", "height_mm", "thickness_mm"}, "stock")
+        drill = _exact(body["drill"], _DRILL_KEYS, "drill")
+        tap = _exact(body["tap"], _TAP_KEYS, "tap") if body.get("tap") is not None else None
+        if not isinstance(body["holes"], list):
+            raise ValueError("holes must be a list of {x_mm, y_mm}")
+        holes = [_exact(h, {"x_mm", "y_mm"}, "hole") for h in body["holes"]]
+        out = plan_holes(part_number=part["part_number"], revision=part["revision"], stock=stock, holes=holes,
+                         drill=drill, tap=tap, machine=body.get("machine"), drawing=body.get("drawing"))
+        return {**receipt, **out}
     if operation == "validate_plan" and set(body) == {"plan"}:
         errors = validation_errors(body["plan"])
         return {**receipt, "valid": not errors, "errors": errors}
