@@ -344,8 +344,22 @@ def setup_sheet(doc: dict) -> dict:
             "setups": setups, "warnings": doc["warnings"], "text": "\n".join(lines) + "\n"}
 
 
+def _comparison(estimate, actual, *, like_for_like: bool, basis: str) -> dict:
+    ratio = round(actual / estimate, 6) if estimate and actual is not None else None
+    return {"estimate_min": estimate, "actual_min": actual, "actual_to_estimate_ratio": ratio,
+            "like_for_like": like_for_like, "basis": basis}
+
+
 def compare_feedback(doc: dict, feedback: dict) -> dict:
-    """Estimate-vs-actual per operation. Proposes no automatic correction."""
+    """Estimate-vs-actual per operation, comparing only matching kinds of time.
+
+    - process time (cutting) against measured cutting time, when a machine signal exists;
+    - per-piece known cycle against machine running time per piece, flagged as not
+      like-for-like whenever the estimate excludes components running time includes;
+    - setup estimate against setup actual.
+    Labor and elapsed job time are never compared with machine estimates.
+    Proposes no automatic correction.
+    """
     validate_process_plan(doc)
     if not isinstance(feedback, dict) or feedback.get("schema") != FEEDBACK_SCHEMA:
         raise ValueError("unrecognized feedback schema")
@@ -355,32 +369,36 @@ def compare_feedback(doc: dict, feedback: dict) -> dict:
     if not isinstance(records, list) or not records:
         raise ValueError("feedback records required")
     ops = {op["operation_id"]: op for op in doc["operations"]}
-    grouped: dict[str, list[dict]] = {}
+    results = []
     for record in records:
         if not isinstance(record, dict) or record.get("operation_id") not in ops:
             raise ValueError("feedback names an operation not in the plan")
-        completed = record.get("quantity_completed")
-        if not isinstance(completed, int) or isinstance(completed, bool) or completed < 1:
-            raise ValueError("quantity_completed must be a positive integer")
-        for key in ("actual_cycle_min_each", "actual_setup_min", "quantity_scrapped"):
+        for key in ("setup_min", "machine_running_min_each", "cutting_min_each"):
             if not _finite(record.get(key)):
-                raise ValueError(f"{key} must be finite and nonnegative")
-        grouped.setdefault(record["operation_id"], []).append(record)
-    results = []
-    for op_id, rows in grouped.items():
-        estimate = ops[op_id]["time"]["known_cycle_min"]
-        timed = [(r["actual_cycle_min_each"], r["quantity_completed"]) for r in rows
-                 if r.get("actual_cycle_min_each") is not None]
-        parts = sum(q for _, q in timed)
-        actual = round(sum(v * q for v, q in timed) / parts, 6) if parts else None
-        ratio = round(actual / estimate, 6) if actual is not None and estimate else None
+                raise ValueError(f"{key} must be finite and nonnegative or null")
+        quantities = record.get("quantities") or {}
+        if not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in quantities.values()):
+            raise ValueError("quantities must be nonnegative whole numbers")
+        incomplete = record.get("incomplete") or []
+        op = ops[record["operation_id"]]
+        time = op["time"]
+        per_piece = None
+        if time["known_cycle_min"] is not None:
+            per_piece = round(time["known_cycle_min"] - (time.get("setup_min") or 0), 6)
+        excluded = [x for x in time["excluded"] if x != "setup"]
         results.append({
-            "operation_id": op_id, "estimated_known_cycle_min": estimate, "actual_cycle_min_mean": actual,
-            "actual_to_estimate_ratio": ratio, "parts_observed": parts,
-            "scrapped": sum(r.get("quantity_scrapped") or 0 for r in rows),
-            "estimate_excluded": ops[op_id]["time"]["excluded"], "estimate_method": ops[op_id]["time"]["method"],
-            "interpretation": ("Estimate excludes listed components; a ratio above 1 is expected until they are modeled."
-                               if ops[op_id]["time"]["excluded"] else "Estimate claims full cycle coverage."),
+            "operation_id": op["operation_id"],
+            "process_time": _comparison(time.get("process_min"), record.get("cutting_min_each"), like_for_like=True,
+                                        basis="Estimated process time against measured cutting time per piece."),
+            "cycle_time": _comparison(per_piece, record.get("machine_running_min_each"), like_for_like=not excluded,
+                                      basis=("Partial estimate (excludes " + ", ".join(excluded) + ") against machine "
+                                             "running time per piece, which includes them; a ratio above 1 is expected.")
+                                      if excluded else "Full-cycle estimate against machine running time per piece."),
+            "setup_time": _comparison(time.get("setup_min"), record.get("setup_min"), like_for_like=True,
+                                      basis="Setup estimate against setup time net of interruptions."),
+            "quantities": quantities, "incomplete": list(incomplete),
+            "usable_for_calibration": not incomplete,
+            "estimate_method": time["method"],
         })
     return {"schema": VARIANCE_SCHEMA, "plan_id": doc["plan_id"], "plan_content_sha256": doc["content_sha256"],
             "operations": sorted(results, key=lambda r: ops[r["operation_id"]]["sequence"]),

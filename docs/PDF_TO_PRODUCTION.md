@@ -161,7 +161,9 @@ for the operator and is marked `not released for production`.
 
 ## `axiom.machine_performance_feedback.v1`
 
-Emitted by Axiom from recorded actuals; consumed by EZ CAM (variance) and BEAN.
+Emitted by Axiom; consumed by EZ CAM (variance) and BEAN. Every value is
+derived from Axiom job-clock events (setup, run and exception start/end, and
+completion with good, scrap and rework counts), never typed in as a total.
 
 ```json
 {
@@ -169,22 +171,41 @@ Emitted by Axiom from recorded actuals; consumed by EZ CAM (variance) and BEAN.
   "source_system": "Axiom",
   "plan_id": "ezcam-plan-…",
   "plan_content_sha256": "…",
+  "units": {"time": "min"},
   "records": [{
     "operation_id": "OP10",
-    "quantity_completed": 10, "quantity_scrapped": 0,
-    "actual_cycle_min_each": 4.2, "actual_setup_min": 25.0,
-    "machine_ref": "MILL-1", "source": "operator | clocking | machine_monitor",
-    "recorded_at": "2026-12-07T15:00:00Z"
+    "setup_min": 25.0, "setup_elapsed_min": 35.0,
+    "run_elapsed_min": 60.0, "machine_running_min": 45.0, "machine_running_min_each": 3.75,
+    "cutting_min_each": null,
+    "labor_min": 52.5, "labor_split_across_machines": true,
+    "downtime_min_by_reason": {"rework": 15.0, "tooling_unavailable": 10.0}, "rework_min": 15.0,
+    "quality_record_ids": [],
+    "quantities": {"good": 10, "scrap": 0, "rework": 2},
+    "quantity_reconciliation": {"planned": 12, "good": 10, "short": 2},
+    "incomplete": []
   }]
 }
 ```
 
-EZ CAM's `compare_feedback` returns `ezcam.estimate_variance.v1`: for each
-operation, the estimated known cycle time, the mean actual cycle time, the
-ratio, and which time components the estimate excluded, so a gap caused by
-an unmodeled component is not mistaken for a bad feed model. It proposes no
-automatic correction; calibration is a future `calibrated` maturity step that
-requires reviewed evidence.
+Kinds of time are never mixed. Interruptions are subtracted from setup and
+running time and reported by reason. Machine running time is not cutting time,
+so `cutting_min_each` stays `null` until a machine signal measures it. Labor is
+attended time, multiplied by the operator's share when one person runs several
+machines. Gaps, such as a start with no end, are listed in `incomplete` and
+never closed by guess.
+
+EZ CAM's `compare_feedback` returns `ezcam.estimate_variance.v1`, with three
+separate comparisons per operation:
+- process time against measured cutting time;
+- per-piece cycle time against machine running time per piece, marked
+  `like_for_like: false` whenever the estimate excludes components that
+  running time includes;
+- setup time against setup time.
+
+An operation with incomplete measurements is marked
+`usable_for_calibration: false`. EZ CAM proposes no automatic correction;
+calibration is a future `calibrated` maturity step that requires reviewed
+evidence.
 
 ## Interfaces
 

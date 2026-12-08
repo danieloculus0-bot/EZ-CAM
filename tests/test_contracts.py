@@ -25,9 +25,10 @@ def facing_plan(**kwargs):
 
 
 def feedback(doc, **record):
-    row = {"operation_id": "OP10", "quantity_completed": 4, "quantity_scrapped": 0,
-           "actual_cycle_min_each": 6.0, "actual_setup_min": 20.0, "source": "operator",
-           "recorded_at": "2026-12-07T15:00:00Z"}
+    """Shape of Axiom's export_machine_feedback record (synthetic values)."""
+    row = {"operation_id": "OP10", "setup_min": 20.0, "machine_running_min_each": 6.0, "cutting_min_each": None,
+           "labor_min": 70.0, "labor_split_across_machines": False, "downtime_min_by_reason": {},
+           "quantities": {"good": 4, "scrap": 0, "rework": 0}, "incomplete": []}
     row.update(record)
     return {"schema": "axiom.machine_performance_feedback.v1", "source_system": "Axiom",
             "plan_id": doc["plan_id"], "plan_content_sha256": doc["content_sha256"], "records": [row]}
@@ -123,27 +124,47 @@ class ProcessPlanContract(unittest.TestCase):
 
 
 class FeedbackContract(unittest.TestCase):
-    def test_variance_reports_ratio_and_exclusions_without_calibrating(self):
+    def test_partial_estimate_is_never_passed_off_as_like_for_like(self):
         doc = facing_plan()
-        estimate = doc["operations"][0]["time"]["known_cycle_min"]
-        result = compare_feedback(doc, feedback(doc))
-        row = result["operations"][0]
-        self.assertEqual(row["actual_cycle_min_mean"], 6.0)
-        self.assertAlmostEqual(row["actual_to_estimate_ratio"], round(6.0 / estimate, 6))
-        self.assertIn("load/unload", row["estimate_excluded"])
-        self.assertIs(result["calibration_applied"], False)
+        estimate = doc["operations"][0]["time"]["process_min"]
+        row = compare_feedback(doc, feedback(doc))["operations"][0]
+        self.assertEqual(row["cycle_time"]["estimate_min"], estimate)
+        self.assertAlmostEqual(row["cycle_time"]["actual_to_estimate_ratio"], round(6.0 / estimate, 6))
+        self.assertFalse(row["cycle_time"]["like_for_like"])
+        self.assertIn("tool change", row["cycle_time"]["basis"])
+        self.assertIsNone(row["process_time"]["actual_min"])  # no cutting signal, no comparison
+        self.assertIsNone(row["setup_time"]["estimate_min"])  # facing plan does not estimate setup
+        self.assertTrue(row["usable_for_calibration"])
         self.assertEqual(doc, facing_plan())  # the plan is not mutated
+
+    def test_measured_cutting_time_is_compared_like_for_like(self):
+        doc = facing_plan()
+        row = compare_feedback(doc, feedback(doc, cutting_min_each=5.0))["operations"][0]
+        self.assertTrue(row["process_time"]["like_for_like"])
+        self.assertEqual(row["process_time"]["actual_min"], 5.0)
+
+    def test_manual_full_cycle_estimate_compares_directly(self):
+        brake = manual_operation("OP20", 20, "S1", "press_brake", "BRAKE", cycle_min=1.5, setup_min=15.0)
+        doc = facing_plan(extra_operations=[brake])
+        row = compare_feedback(doc, feedback(doc, operation_id="OP20", setup_min=18.0,
+                                             machine_running_min_each=1.8))["operations"][0]
+        self.assertTrue(row["cycle_time"]["like_for_like"])
+        self.assertEqual(row["cycle_time"]["estimate_min"], 1.5)
+        self.assertEqual(row["setup_time"]["actual_to_estimate_ratio"], 1.2)
+
+    def test_incomplete_measurements_are_not_calibration_evidence(self):
+        doc = facing_plan()
+        row = compare_feedback(doc, feedback(doc, incomplete=["run started with no recorded end"]))["operations"][0]
+        self.assertFalse(row["usable_for_calibration"])
 
     def test_feedback_for_another_plan_revision_is_refused(self):
         doc = facing_plan()
         stale = feedback(doc)
         stale["plan_content_sha256"] = SHA
-        with self.assertRaises(ValueError):
-            compare_feedback(doc, stale)
-        with self.assertRaises(ValueError):
-            compare_feedback(doc, feedback(doc, operation_id="OP99"))
-        with self.assertRaises(ValueError):
-            compare_feedback(doc, feedback(doc, quantity_completed=0))
+        for bad in (stale, feedback(doc, operation_id="OP99"), feedback(doc, setup_min=-1),
+                    feedback(doc, quantities={"good": 1.5})):
+            with self.assertRaises(ValueError):
+                compare_feedback(doc, bad)
 
 
 class CapabilityManifest(unittest.TestCase):
