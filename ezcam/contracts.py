@@ -34,11 +34,13 @@ CAPABILITY_SLOTS: dict[str, tuple[str, str, str]] = {
     "feature_recognition": ("Manufacturing feature recognition", "rule_based",
                             "Highest horizontal planar STEP faces; CAD-declared features are carried, not checked."),
     "toolpath_generation": ("Machine-specific toolpath generation", "rule_based",
-                            "3-axis rectangular facing only; no machine envelope or kinematics check."),
+                            "3-axis rectangular facing, and drilling/rigid-tapping canned cycles for operator-located "
+                            "hole patterns; no machine envelope or kinematics check."),
     "tool_selection": ("Tooling selection and optimization", "manual",
                        "Operator-entered flat end mill; no tool library or optimization."),
     "cutting_parameters": ("Cutting parameters", "manual",
-                           "Operator-entered feed, plunge, stepover and stepdown; no spindle speed model."),
+                           "Operator-entered feed, plunge, stepover, stepdown, surface speed and feed per rev; "
+                           "RPM and rigid-tap feed derived arithmetically; no material or tool database."),
     "setup_sheets": ("Setup sheets", "rule_based",
                      "Generated from the plan; review document only."),
     "simulation": ("Machine simulation and collision detection", "sampled_check",
@@ -51,7 +53,7 @@ CAPABILITY_SLOTS: dict[str, tuple[str, str, str]] = {
                          "Estimate-vs-actual variance from Axiom-recorded actuals; no automatic calibration."),
 }
 
-PROCESSES = ("face", "drill", "pocket", "profile", "chamfer", "press_brake", "laser_cut", "other")
+PROCESSES = ("face", "drill", "tap", "pocket", "profile", "chamfer", "press_brake", "laser_cut", "other")
 PROCESS_FAMILIES = ("mill_3axis", "press_brake", "laser")
 FEATURE_ORIGINS = ("recognized", "cad_declared", "operator", "synthetic")
 GEOMETRY_ORIGINS = ("ezcad_step", "step_file", "synthetic_demo")
