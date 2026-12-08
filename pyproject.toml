@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ez-cam"
-version = "0.1.0"
+version = "0.2.0"
 description = "Experimental local-first STEP CAM setup and facing preview"
 requires-python = ">=3.10"
 authors = [{name="EZ CAM"}]

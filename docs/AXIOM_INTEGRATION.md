@@ -1,5 +1,7 @@
 # EZ CAM estimate bridge for future Axiom integration
 
+> **Superseded for the Python engine by [PDF_TO_PRODUCTION.md](PDF_TO_PRODUCTION.md)** (`ezcam.process_plan.v1`, consumed by Axiom and EZstimate). The browser `ezcam.estimate.v1` export below remains a demo-only artifact.
+
 This is a **proposed** boundary, not an installed integration. EZ CAM is independently usable; Axiom remains the manufacturer-facing ERP. No public demo invokes a private ERP, BEAN service, or shop network.
 
 ## Design
