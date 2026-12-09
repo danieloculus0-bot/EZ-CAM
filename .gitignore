@@ -14,3 +14,7 @@ dist/
 *.gcd
 *.json
 !tests/fixtures/*.json
+
+# Synthetic capability seed shipped with EZ CAM
+!ezcam/data/
+!ezcam/data/*.json

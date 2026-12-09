@@ -1,0 +1,2863 @@
+{
+ "dataset": "EZ CAM synthetic shop v1",
+ "synthetic": true,
+ "note": "Synthetic placeholders so planning can run offline. Replace with the site's qualified records; nothing here is manufacturer data.",
+ "machines": [
+  {
+   "id": "LZ-1",
+   "name": "Fiber laser (synthetic)",
+   "class": "laser",
+   "work_center": "LASER",
+   "rate_hr": 165,
+   "setup_min": 15,
+   "limits": {
+    "max_thickness": {
+     "steel": 0.75,
+     "stainless": 0.5,
+     "aluminum": 0.5
+    },
+    "bed_in": [
+     120,
+     60
+    ]
+   },
+   "capability": {
+    "cut_ipm": {
+     "steel": [
+      [
+       0.06,
+       400
+      ],
+      [
+       0.125,
+       250
+      ],
+      [
+       0.1875,
+       150
+      ],
+      [
+       0.25,
+       110
+      ],
+      [
+       0.375,
+       70
+      ],
+      [
+       0.5,
+       45
+      ],
+      [
+       0.75,
+       25
+      ]
+     ],
+     "aluminum": [
+      [
+       0.063,
+       450
+      ],
+      [
+       0.125,
+       300
+      ],
+      [
+       0.19,
+       180
+      ],
+      [
+       0.25,
+       120
+      ],
+      [
+       0.5,
+       40
+      ]
+     ],
+     "stainless": [
+      [
+       0.06,
+       380
+      ],
+      [
+       0.125,
+       200
+      ],
+      [
+       0.1875,
+       120
+      ],
+      [
+       0.25,
+       80
+      ],
+      [
+       0.5,
+       30
+      ]
+     ]
+    },
+    "pierce_sec": {
+     "_default": 1.0,
+     "0.25": 1.5,
+     "0.375": 2.5,
+     "0.5": 4.0,
+     "0.75": 8.0
+    },
+    "hole_total_tol_in": [
+     [
+      0.125,
+      0.006
+     ],
+     [
+      0.25,
+      0.01
+     ],
+     [
+      0.5,
+      0.016
+     ],
+     [
+      0.75,
+      0.02
+     ]
+    ],
+    "min_hole_dia_ratio": 1.0,
+    "load_unload_sec_per_sheet": 300,
+    "part_gap_in": 0.25,
+    "sheet_margin_in": 0.5,
+    "note": "hole_total_tol_in = demonstrated total diameter tolerance width by thickness (synthetic until qualified)"
+   },
+   "status": "available",
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "KM-1",
+   "name": "Knee mill #1 (synthetic)",
+   "class": "knee_mill",
+   "work_center": "KNEE_MILL",
+   "rate_hr": 75,
+   "setup_min": 15,
+   "limits": {
+    "max_part_in": [
+     40,
+     14,
+     16
+    ],
+    "max_drill_dia_in": 1.0,
+    "max_rpm": 4200
+   },
+   "capability": {
+    "handling_sec_per_feature": 20,
+    "load_sec": 45,
+    "vise": "6 in vise with parallels",
+    "dro": true,
+    "ream_total_tol_in": 0.001,
+    "position_tol_in": 0.005,
+    "removal_in3_min": {
+     "steel": 0.6,
+     "aluminum": 2.5,
+     "stainless": 0.3
+    },
+    "finish_in2_min": {
+     "steel": 3,
+     "aluminum": 8,
+     "stainless": 2
+    },
+    "drill_total_tol_in": 0.005
+   },
+   "status": "available",
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "KM-2",
+   "name": "Knee mill #2 (synthetic)",
+   "class": "knee_mill",
+   "work_center": "KNEE_MILL",
+   "rate_hr": 75,
+   "setup_min": 15,
+   "limits": {
+    "max_part_in": [
+     40,
+     14,
+     16
+    ],
+    "max_drill_dia_in": 1.0,
+    "max_rpm": 4200
+   },
+   "capability": {
+    "handling_sec_per_feature": 20,
+    "load_sec": 45,
+    "vise": "6 in vise with parallels",
+    "dro": true,
+    "ream_total_tol_in": 0.001,
+    "position_tol_in": 0.005,
+    "removal_in3_min": {
+     "steel": 0.6,
+     "aluminum": 2.5,
+     "stainless": 0.3
+    },
+    "finish_in2_min": {
+     "steel": 3,
+     "aluminum": 8,
+     "stainless": 2
+    },
+    "drill_total_tol_in": 0.005
+   },
+   "status": "available",
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "VMC-1",
+   "name": "3-axis vertical machining center (synthetic)",
+   "class": "cnc_mill",
+   "work_center": "CNC_MILL",
+   "rate_hr": 125,
+   "setup_min": 45,
+   "limits": {
+    "travel_in": [
+     40,
+     20,
+     20
+    ],
+    "max_rpm": 8000
+   },
+   "capability": {
+    "programming_min": 30,
+    "tool_change_sec": 6,
+    "load_sec": 60,
+    "interp_total_tol_in": 0.001,
+    "bore_total_tol_in": 0.0005,
+    "position_tol_in": 0.001,
+    "removal_in3_min": {
+     "steel": 1.5,
+     "aluminum": 6.0,
+     "stainless": 0.8
+    },
+    "finish_in2_min": {
+     "steel": 6,
+     "aluminum": 15,
+     "stainless": 4
+    },
+    "drill_total_tol_in": 0.004
+   },
+   "status": "available",
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DP-1",
+   "name": "Drill press (synthetic)",
+   "class": "drill_press",
+   "work_center": "DRILL",
+   "rate_hr": 60,
+   "setup_min": 5,
+   "limits": {
+    "max_drill_dia_in": 0.75
+   },
+   "capability": {
+    "handling_sec_per_feature": 15,
+    "load_sec": 20,
+    "drill_total_tol_in": 0.005
+   },
+   "status": "available",
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TA-1",
+   "name": "Tapping arm (synthetic)",
+   "class": "tapping",
+   "work_center": "TAP",
+   "rate_hr": 65,
+   "setup_min": 5,
+   "limits": {
+    "max_tap": "1/2-13"
+   },
+   "capability": {
+    "handling_sec_per_feature": 12,
+    "load_sec": 20
+   },
+   "status": "available",
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "SAW-1",
+   "name": "Band saw (synthetic)",
+   "class": "saw",
+   "work_center": "SAW",
+   "rate_hr": 70,
+   "setup_min": 10,
+   "limits": {
+    "max_section_in": [
+     12,
+     12
+    ]
+   },
+   "capability": {
+    "cut_in2_min": {
+     "steel": 4,
+     "aluminum": 12,
+     "stainless": 2
+    },
+    "handling_sec": 60
+   },
+   "status": "available",
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "PB-1",
+   "name": "Press brake (synthetic)",
+   "class": "brake",
+   "work_center": "BRAKE",
+   "rate_hr": 95,
+   "setup_min": 20,
+   "limits": {
+    "max_thickness": {
+     "steel": 0.5,
+     "aluminum": 0.5,
+     "stainless": 0.25
+    },
+    "max_length_in": 120
+   },
+   "capability": {
+    "sec_per_bend": 12,
+    "handling_sec": 20,
+    "angle_tol_deg": 1.0
+   },
+   "status": "available",
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DEB-1",
+   "name": "Deburr bench (synthetic)",
+   "class": "deburr",
+   "work_center": "DEBURR",
+   "rate_hr": 70,
+   "setup_min": 5,
+   "limits": {},
+   "capability": {
+    "sec_per_in_edge": 0.5,
+    "handling_sec": 15
+   },
+   "status": "available",
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "INS-1",
+   "name": "Inspection bench (synthetic)",
+   "class": "inspection",
+   "work_center": "INSPECT",
+   "rate_hr": 85,
+   "setup_min": 10,
+   "limits": {},
+   "capability": {
+    "sec_per_characteristic": 20
+   },
+   "status": "available",
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  }
+ ],
+ "tools": [
+  {
+   "id": "DR-0.1065",
+   "kind": "drill",
+   "description": "#36 (0.1065) jobber drill, cobalt",
+   "size_in": 0.1065,
+   "attrs": {
+    "name": "#36",
+    "point_deg": 118,
+    "flute_len_in": 1.0,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.1360",
+   "kind": "drill",
+   "description": "#29 (0.1360) jobber drill, cobalt",
+   "size_in": 0.136,
+   "attrs": {
+    "name": "#29",
+    "point_deg": 118,
+    "flute_len_in": 1.088,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.1495",
+   "kind": "drill",
+   "description": "#25 (0.1495) jobber drill, cobalt",
+   "size_in": 0.1495,
+   "attrs": {
+    "name": "#25",
+    "point_deg": 118,
+    "flute_len_in": 1.196,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.1590",
+   "kind": "drill",
+   "description": "#21 (0.1590) jobber drill, cobalt",
+   "size_in": 0.159,
+   "attrs": {
+    "name": "#21",
+    "point_deg": 118,
+    "flute_len_in": 1.272,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.1770",
+   "kind": "drill",
+   "description": "#16 (0.1770) jobber drill, cobalt",
+   "size_in": 0.177,
+   "attrs": {
+    "name": "#16",
+    "point_deg": 118,
+    "flute_len_in": 1.416,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.2010",
+   "kind": "drill",
+   "description": "#7 (0.2010) jobber drill, cobalt",
+   "size_in": 0.201,
+   "attrs": {
+    "name": "#7",
+    "point_deg": 118,
+    "flute_len_in": 1.608,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.2130",
+   "kind": "drill",
+   "description": "#3 (0.2130) jobber drill, cobalt",
+   "size_in": 0.213,
+   "attrs": {
+    "name": "#3",
+    "point_deg": 118,
+    "flute_len_in": 1.704,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.2188",
+   "kind": "drill",
+   "description": "7/32 (0.2188) jobber drill, cobalt",
+   "size_in": 0.21875,
+   "attrs": {
+    "name": "7/32",
+    "point_deg": 118,
+    "flute_len_in": 1.75,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.2500",
+   "kind": "drill",
+   "description": "1/4 (0.2500) jobber drill, cobalt",
+   "size_in": 0.25,
+   "attrs": {
+    "name": "1/4",
+    "point_deg": 118,
+    "flute_len_in": 2.0,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.2570",
+   "kind": "drill",
+   "description": "F (0.2570) jobber drill, cobalt",
+   "size_in": 0.257,
+   "attrs": {
+    "name": "F",
+    "point_deg": 118,
+    "flute_len_in": 2.056,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.2656",
+   "kind": "drill",
+   "description": "17/64 (0.2656) jobber drill, cobalt",
+   "size_in": 0.265625,
+   "attrs": {
+    "name": "17/64",
+    "point_deg": 118,
+    "flute_len_in": 2.125,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.3125",
+   "kind": "drill",
+   "description": "5/16 (0.3125) jobber drill, cobalt",
+   "size_in": 0.3125,
+   "attrs": {
+    "name": "5/16",
+    "point_deg": 118,
+    "flute_len_in": 2.5,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.3320",
+   "kind": "drill",
+   "description": "Q (0.3320) jobber drill, cobalt",
+   "size_in": 0.332,
+   "attrs": {
+    "name": "Q",
+    "point_deg": 118,
+    "flute_len_in": 2.656,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.3438",
+   "kind": "drill",
+   "description": "11/32 (0.3438) jobber drill, cobalt",
+   "size_in": 0.34375,
+   "attrs": {
+    "name": "11/32",
+    "point_deg": 118,
+    "flute_len_in": 2.75,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.3750",
+   "kind": "drill",
+   "description": "3/8 (0.3750) jobber drill, cobalt",
+   "size_in": 0.375,
+   "attrs": {
+    "name": "3/8",
+    "point_deg": 118,
+    "flute_len_in": 3.0,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.3906",
+   "kind": "drill",
+   "description": "25/64 (0.3906) jobber drill, cobalt",
+   "size_in": 0.390625,
+   "attrs": {
+    "name": "25/64",
+    "point_deg": 118,
+    "flute_len_in": 3.125,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.4219",
+   "kind": "drill",
+   "description": "27/64 (0.4219) jobber drill, cobalt",
+   "size_in": 0.421875,
+   "attrs": {
+    "name": "27/64",
+    "point_deg": 118,
+    "flute_len_in": 3.375,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.4375",
+   "kind": "drill",
+   "description": "7/16 (0.4375) jobber drill, cobalt",
+   "size_in": 0.4375,
+   "attrs": {
+    "name": "7/16",
+    "point_deg": 118,
+    "flute_len_in": 3.5,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.5000",
+   "kind": "drill",
+   "description": "1/2 (0.5000) jobber drill, cobalt",
+   "size_in": 0.5,
+   "attrs": {
+    "name": "1/2",
+    "point_deg": 118,
+    "flute_len_in": 4.0,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.5312",
+   "kind": "drill",
+   "description": "17/32 (0.5312) jobber drill, cobalt",
+   "size_in": 0.53125,
+   "attrs": {
+    "name": "17/32",
+    "point_deg": 118,
+    "flute_len_in": 4.25,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "SPD-0500",
+   "kind": "spot_drill",
+   "description": "1/2 in 90 deg spot drill",
+   "size_in": 0.5,
+   "attrs": {
+    "angle_deg": 90,
+    "cost_usd": 20,
+    "life_features_steel": 3000
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "RM-0.1875",
+   "kind": "reamer",
+   "description": "0.1875 chucking reamer, carbide",
+   "size_in": 0.1875,
+   "attrs": {
+    "produces_in": [
+     0.1876,
+     0.188
+    ],
+    "cost_usd": 60,
+    "life_features_steel": 500
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "RM-0.2500",
+   "kind": "reamer",
+   "description": "0.2500 chucking reamer, carbide",
+   "size_in": 0.25,
+   "attrs": {
+    "produces_in": [
+     0.2501,
+     0.2505
+    ],
+    "cost_usd": 60,
+    "life_features_steel": 500
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "RM-0.3125",
+   "kind": "reamer",
+   "description": "0.3125 chucking reamer, carbide",
+   "size_in": 0.3125,
+   "attrs": {
+    "produces_in": [
+     0.3126,
+     0.313
+    ],
+    "cost_usd": 60,
+    "life_features_steel": 500
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "RM-0.3750",
+   "kind": "reamer",
+   "description": "0.3750 chucking reamer, carbide",
+   "size_in": 0.375,
+   "attrs": {
+    "produces_in": [
+     0.3751,
+     0.3755
+    ],
+    "cost_usd": 60,
+    "life_features_steel": 500
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "RM-0.5000",
+   "kind": "reamer",
+   "description": "0.5000 chucking reamer, carbide",
+   "size_in": 0.5,
+   "attrs": {
+    "produces_in": [
+     0.5001,
+     0.5005
+    ],
+    "cost_usd": 60,
+    "life_features_steel": 500
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-6-32-SP",
+   "kind": "tap",
+   "description": "6-32 UNC/UNF spiral point tap, H3 (class 2B/3B)",
+   "size_in": 0.138,
+   "attrs": {
+    "designation": "6-32",
+    "tpi": 32,
+    "pitch_in": 0.03125,
+    "major_in": 0.138,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "spiral point",
+    "recommended_drill_in": 0.1065,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-6-32-BT",
+   "kind": "tap",
+   "description": "6-32 UNC/UNF bottoming tap, H3 (class 2B/3B)",
+   "size_in": 0.138,
+   "attrs": {
+    "designation": "6-32",
+    "tpi": 32,
+    "pitch_in": 0.03125,
+    "major_in": 0.138,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "bottoming",
+    "recommended_drill_in": 0.1065,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-8-32-SP",
+   "kind": "tap",
+   "description": "8-32 UNC/UNF spiral point tap, H3 (class 2B/3B)",
+   "size_in": 0.164,
+   "attrs": {
+    "designation": "8-32",
+    "tpi": 32,
+    "pitch_in": 0.03125,
+    "major_in": 0.164,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "spiral point",
+    "recommended_drill_in": 0.136,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-8-32-BT",
+   "kind": "tap",
+   "description": "8-32 UNC/UNF bottoming tap, H3 (class 2B/3B)",
+   "size_in": 0.164,
+   "attrs": {
+    "designation": "8-32",
+    "tpi": 32,
+    "pitch_in": 0.03125,
+    "major_in": 0.164,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "bottoming",
+    "recommended_drill_in": 0.136,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-10-24-SP",
+   "kind": "tap",
+   "description": "10-24 UNC/UNF spiral point tap, H3 (class 2B/3B)",
+   "size_in": 0.19,
+   "attrs": {
+    "designation": "10-24",
+    "tpi": 24,
+    "pitch_in": 0.04167,
+    "major_in": 0.19,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "spiral point",
+    "recommended_drill_in": 0.1495,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-10-24-BT",
+   "kind": "tap",
+   "description": "10-24 UNC/UNF bottoming tap, H3 (class 2B/3B)",
+   "size_in": 0.19,
+   "attrs": {
+    "designation": "10-24",
+    "tpi": 24,
+    "pitch_in": 0.04167,
+    "major_in": 0.19,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "bottoming",
+    "recommended_drill_in": 0.1495,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-10-32-SP",
+   "kind": "tap",
+   "description": "10-32 UNC/UNF spiral point tap, H3 (class 2B/3B)",
+   "size_in": 0.19,
+   "attrs": {
+    "designation": "10-32",
+    "tpi": 32,
+    "pitch_in": 0.03125,
+    "major_in": 0.19,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "spiral point",
+    "recommended_drill_in": 0.159,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-10-32-BT",
+   "kind": "tap",
+   "description": "10-32 UNC/UNF bottoming tap, H3 (class 2B/3B)",
+   "size_in": 0.19,
+   "attrs": {
+    "designation": "10-32",
+    "tpi": 32,
+    "pitch_in": 0.03125,
+    "major_in": 0.19,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "bottoming",
+    "recommended_drill_in": 0.159,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-1/4-20-SP",
+   "kind": "tap",
+   "description": "1/4-20 UNC/UNF spiral point tap, H3 (class 2B/3B)",
+   "size_in": 0.25,
+   "attrs": {
+    "designation": "1/4-20",
+    "tpi": 20,
+    "pitch_in": 0.05,
+    "major_in": 0.25,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "spiral point",
+    "recommended_drill_in": 0.201,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-1/4-20-BT",
+   "kind": "tap",
+   "description": "1/4-20 UNC/UNF bottoming tap, H3 (class 2B/3B)",
+   "size_in": 0.25,
+   "attrs": {
+    "designation": "1/4-20",
+    "tpi": 20,
+    "pitch_in": 0.05,
+    "major_in": 0.25,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "bottoming",
+    "recommended_drill_in": 0.201,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-1/4-28-SP",
+   "kind": "tap",
+   "description": "1/4-28 UNC/UNF spiral point tap, H3 (class 2B/3B)",
+   "size_in": 0.25,
+   "attrs": {
+    "designation": "1/4-28",
+    "tpi": 28,
+    "pitch_in": 0.03571,
+    "major_in": 0.25,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "spiral point",
+    "recommended_drill_in": 0.213,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-1/4-28-BT",
+   "kind": "tap",
+   "description": "1/4-28 UNC/UNF bottoming tap, H3 (class 2B/3B)",
+   "size_in": 0.25,
+   "attrs": {
+    "designation": "1/4-28",
+    "tpi": 28,
+    "pitch_in": 0.03571,
+    "major_in": 0.25,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "bottoming",
+    "recommended_drill_in": 0.213,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-5/16-18-SP",
+   "kind": "tap",
+   "description": "5/16-18 UNC/UNF spiral point tap, H3 (class 2B/3B)",
+   "size_in": 0.3125,
+   "attrs": {
+    "designation": "5/16-18",
+    "tpi": 18,
+    "pitch_in": 0.05556,
+    "major_in": 0.3125,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "spiral point",
+    "recommended_drill_in": 0.257,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-5/16-18-BT",
+   "kind": "tap",
+   "description": "5/16-18 UNC/UNF bottoming tap, H3 (class 2B/3B)",
+   "size_in": 0.3125,
+   "attrs": {
+    "designation": "5/16-18",
+    "tpi": 18,
+    "pitch_in": 0.05556,
+    "major_in": 0.3125,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "bottoming",
+    "recommended_drill_in": 0.257,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-3/8-16-SP",
+   "kind": "tap",
+   "description": "3/8-16 UNC/UNF spiral point tap, H3 (class 2B/3B)",
+   "size_in": 0.375,
+   "attrs": {
+    "designation": "3/8-16",
+    "tpi": 16,
+    "pitch_in": 0.0625,
+    "major_in": 0.375,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "spiral point",
+    "recommended_drill_in": 0.3125,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-3/8-16-BT",
+   "kind": "tap",
+   "description": "3/8-16 UNC/UNF bottoming tap, H3 (class 2B/3B)",
+   "size_in": 0.375,
+   "attrs": {
+    "designation": "3/8-16",
+    "tpi": 16,
+    "pitch_in": 0.0625,
+    "major_in": 0.375,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "bottoming",
+    "recommended_drill_in": 0.3125,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-1/2-13-SP",
+   "kind": "tap",
+   "description": "1/2-13 UNC/UNF spiral point tap, H3 (class 2B/3B)",
+   "size_in": 0.5,
+   "attrs": {
+    "designation": "1/2-13",
+    "tpi": 13,
+    "pitch_in": 0.07692,
+    "major_in": 0.5,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "spiral point",
+    "recommended_drill_in": 0.421875,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "TP-1/2-13-BT",
+   "kind": "tap",
+   "description": "1/2-13 UNC/UNF bottoming tap, H3 (class 2B/3B)",
+   "size_in": 0.5,
+   "attrs": {
+    "designation": "1/2-13",
+    "tpi": 13,
+    "pitch_in": 0.07692,
+    "major_in": 0.5,
+    "classes": [
+     "2B",
+     "3B"
+    ],
+    "style": "bottoming",
+    "recommended_drill_in": 0.421875,
+    "cost_usd": 25,
+    "life_features_steel": 300
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "tapping",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "CSK-82-0.500",
+   "kind": "countersink",
+   "description": "0.5 in 82 deg 3-flute countersink",
+   "size_in": 0.5,
+   "attrs": {
+    "angle_deg": 82,
+    "max_dia_in": 0.5,
+    "cost_usd": 30,
+    "life_features_steel": 2000
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "CSK-82-0.750",
+   "kind": "countersink",
+   "description": "0.75 in 82 deg 3-flute countersink",
+   "size_in": 0.75,
+   "attrs": {
+    "angle_deg": 82,
+    "max_dia_in": 0.75,
+    "cost_usd": 30,
+    "life_features_steel": 2000
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "CSK-90-0.500",
+   "kind": "countersink",
+   "description": "0.5 in 90 deg 3-flute countersink",
+   "size_in": 0.5,
+   "attrs": {
+    "angle_deg": 90,
+    "max_dia_in": 0.5,
+    "cost_usd": 30,
+    "life_features_steel": 2000
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "CSK-90-0.750",
+   "kind": "countersink",
+   "description": "0.75 in 90 deg 3-flute countersink",
+   "size_in": 0.75,
+   "attrs": {
+    "angle_deg": 90,
+    "max_dia_in": 0.75,
+    "cost_usd": 30,
+    "life_features_steel": 2000
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "CSK-100-0.500",
+   "kind": "countersink",
+   "description": "0.5 in 100 deg 3-flute countersink",
+   "size_in": 0.5,
+   "attrs": {
+    "angle_deg": 100,
+    "max_dia_in": 0.5,
+    "cost_usd": 30,
+    "life_features_steel": 2000
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "CSK-100-0.750",
+   "kind": "countersink",
+   "description": "0.75 in 100 deg 3-flute countersink",
+   "size_in": 0.75,
+   "attrs": {
+    "angle_deg": 100,
+    "max_dia_in": 0.75,
+    "cost_usd": 30,
+    "life_features_steel": 2000
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "CB-#10",
+   "kind": "counterbore",
+   "description": "#10 SHCS counterbore 0.375 with 0.201 pilot",
+   "size_in": 0.375,
+   "attrs": {
+    "screw": "#10",
+    "pilot_in": 0.201,
+    "cost_usd": 45,
+    "life_features_steel": 1500
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "CB-1/4",
+   "kind": "counterbore",
+   "description": "1/4 SHCS counterbore 0.4375 with 0.265625 pilot",
+   "size_in": 0.4375,
+   "attrs": {
+    "screw": "1/4",
+    "pilot_in": 0.265625,
+    "cost_usd": 45,
+    "life_features_steel": 1500
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "CB-5/16",
+   "kind": "counterbore",
+   "description": "5/16 SHCS counterbore 0.53125 with 0.332 pilot",
+   "size_in": 0.53125,
+   "attrs": {
+    "screw": "5/16",
+    "pilot_in": 0.332,
+    "cost_usd": 45,
+    "life_features_steel": 1500
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "EM-0.250",
+   "kind": "end_mill",
+   "description": "0.25 in 3-flute carbide end mill",
+   "size_in": 0.25,
+   "attrs": {
+    "flutes": 3,
+    "loc_in": 0.5,
+    "cost_usd": 40,
+    "life_features_steel": null
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "EM-0.375",
+   "kind": "end_mill",
+   "description": "0.375 in 3-flute carbide end mill",
+   "size_in": 0.375,
+   "attrs": {
+    "flutes": 3,
+    "loc_in": 0.75,
+    "cost_usd": 40,
+    "life_features_steel": null
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "EM-0.500",
+   "kind": "end_mill",
+   "description": "0.5 in 3-flute carbide end mill",
+   "size_in": 0.5,
+   "attrs": {
+    "flutes": 3,
+    "loc_in": 1.0,
+    "cost_usd": 40,
+    "life_features_steel": null
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "EM-0.750",
+   "kind": "end_mill",
+   "description": "0.75 in 3-flute carbide end mill",
+   "size_in": 0.75,
+   "attrs": {
+    "flutes": 3,
+    "loc_in": 1.5,
+    "cost_usd": 40,
+    "life_features_steel": null
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "FM-2500",
+   "kind": "face_mill",
+   "description": "2.5 in indexable face mill",
+   "size_in": 2.5,
+   "attrs": {
+    "cost_usd": 0,
+    "life_features_steel": null
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "BH-1",
+   "kind": "boring_head",
+   "description": "Boring head, 0.5-3.0 in range",
+   "size_in": null,
+   "attrs": {
+    "range_in": [
+     0.5,
+     3.0
+    ],
+    "cost_usd": 0,
+    "life_features_steel": null
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.1250",
+   "kind": "drill",
+   "description": "1/8 (0.1250) jobber drill, cobalt",
+   "size_in": 0.125,
+   "attrs": {
+    "name": "1/8",
+    "point_deg": 118,
+    "flute_len_in": 1.0,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.1406",
+   "kind": "drill",
+   "description": "9/64 (0.1406) jobber drill, cobalt",
+   "size_in": 0.14062,
+   "attrs": {
+    "name": "9/64",
+    "point_deg": 118,
+    "flute_len_in": 1.125,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.1562",
+   "kind": "drill",
+   "description": "5/32 (0.1562) jobber drill, cobalt",
+   "size_in": 0.15625,
+   "attrs": {
+    "name": "5/32",
+    "point_deg": 118,
+    "flute_len_in": 1.25,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.1719",
+   "kind": "drill",
+   "description": "11/64 (0.1719) jobber drill, cobalt",
+   "size_in": 0.17188,
+   "attrs": {
+    "name": "11/64",
+    "point_deg": 118,
+    "flute_len_in": 1.375,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.1875",
+   "kind": "drill",
+   "description": "3/16 (0.1875) jobber drill, cobalt",
+   "size_in": 0.1875,
+   "attrs": {
+    "name": "3/16",
+    "point_deg": 118,
+    "flute_len_in": 1.5,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.2031",
+   "kind": "drill",
+   "description": "13/64 (0.2031) jobber drill, cobalt",
+   "size_in": 0.20312,
+   "attrs": {
+    "name": "13/64",
+    "point_deg": 118,
+    "flute_len_in": 1.625,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.2344",
+   "kind": "drill",
+   "description": "15/64 (0.2344) jobber drill, cobalt",
+   "size_in": 0.23438,
+   "attrs": {
+    "name": "15/64",
+    "point_deg": 118,
+    "flute_len_in": 1.875,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.2812",
+   "kind": "drill",
+   "description": "9/32 (0.2812) jobber drill, cobalt",
+   "size_in": 0.28125,
+   "attrs": {
+    "name": "9/32",
+    "point_deg": 118,
+    "flute_len_in": 2.25,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.2969",
+   "kind": "drill",
+   "description": "19/64 (0.2969) jobber drill, cobalt",
+   "size_in": 0.29688,
+   "attrs": {
+    "name": "19/64",
+    "point_deg": 118,
+    "flute_len_in": 2.375,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.3281",
+   "kind": "drill",
+   "description": "21/64 (0.3281) jobber drill, cobalt",
+   "size_in": 0.32812,
+   "attrs": {
+    "name": "21/64",
+    "point_deg": 118,
+    "flute_len_in": 2.625,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.3594",
+   "kind": "drill",
+   "description": "23/64 (0.3594) jobber drill, cobalt",
+   "size_in": 0.35938,
+   "attrs": {
+    "name": "23/64",
+    "point_deg": 118,
+    "flute_len_in": 2.875,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.4062",
+   "kind": "drill",
+   "description": "13/32 (0.4062) jobber drill, cobalt",
+   "size_in": 0.40625,
+   "attrs": {
+    "name": "13/32",
+    "point_deg": 118,
+    "flute_len_in": 3.25,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.4531",
+   "kind": "drill",
+   "description": "29/64 (0.4531) jobber drill, cobalt",
+   "size_in": 0.45312,
+   "attrs": {
+    "name": "29/64",
+    "point_deg": 118,
+    "flute_len_in": 3.625,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.4688",
+   "kind": "drill",
+   "description": "15/32 (0.4688) jobber drill, cobalt",
+   "size_in": 0.46875,
+   "attrs": {
+    "name": "15/32",
+    "point_deg": 118,
+    "flute_len_in": 3.75,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.4844",
+   "kind": "drill",
+   "description": "31/64 (0.4844) jobber drill, cobalt",
+   "size_in": 0.48438,
+   "attrs": {
+    "name": "31/64",
+    "point_deg": 118,
+    "flute_len_in": 3.875,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.5156",
+   "kind": "drill",
+   "description": "33/64 (0.5156) jobber drill, cobalt",
+   "size_in": 0.51562,
+   "attrs": {
+    "name": "33/64",
+    "point_deg": 118,
+    "flute_len_in": 4.125,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.5469",
+   "kind": "drill",
+   "description": "35/64 (0.5469) jobber drill, cobalt",
+   "size_in": 0.54688,
+   "attrs": {
+    "name": "35/64",
+    "point_deg": 118,
+    "flute_len_in": 4.375,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "id": "DR-0.5625",
+   "kind": "drill",
+   "description": "9/16 (0.5625) jobber drill, cobalt",
+   "size_in": 0.5625,
+   "attrs": {
+    "name": "9/16",
+    "point_deg": 118,
+    "flute_len_in": 4.5,
+    "cost_usd": 8,
+    "life_features_steel": 400
+   },
+   "machine_classes": [
+    "knee_mill",
+    "cnc_mill",
+    "drill_press"
+   ],
+   "on_hand": 1,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  }
+ ],
+ "gages": [
+  {
+   "id": "GPG-6-32",
+   "kind": "thread_plug",
+   "description": "6-32 2B/3B GO/NOGO thread plug gage",
+   "attrs": {
+    "designation": "6-32"
+   },
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "GPG-8-32",
+   "kind": "thread_plug",
+   "description": "8-32 2B/3B GO/NOGO thread plug gage",
+   "attrs": {
+    "designation": "8-32"
+   },
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "GPG-10-24",
+   "kind": "thread_plug",
+   "description": "10-24 2B/3B GO/NOGO thread plug gage",
+   "attrs": {
+    "designation": "10-24"
+   },
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "GPG-10-32",
+   "kind": "thread_plug",
+   "description": "10-32 2B/3B GO/NOGO thread plug gage",
+   "attrs": {
+    "designation": "10-32"
+   },
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "GPG-1/4-20",
+   "kind": "thread_plug",
+   "description": "1/4-20 2B/3B GO/NOGO thread plug gage",
+   "attrs": {
+    "designation": "1/4-20"
+   },
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "GPG-1/4-28",
+   "kind": "thread_plug",
+   "description": "1/4-28 2B/3B GO/NOGO thread plug gage",
+   "attrs": {
+    "designation": "1/4-28"
+   },
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "GPG-5/16-18",
+   "kind": "thread_plug",
+   "description": "5/16-18 2B/3B GO/NOGO thread plug gage",
+   "attrs": {
+    "designation": "5/16-18"
+   },
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "GPG-3/8-16",
+   "kind": "thread_plug",
+   "description": "3/8-16 2B/3B GO/NOGO thread plug gage",
+   "attrs": {
+    "designation": "3/8-16"
+   },
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "GPG-1/2-13",
+   "kind": "thread_plug",
+   "description": "1/2-13 2B/3B GO/NOGO thread plug gage",
+   "attrs": {
+    "designation": "1/2-13"
+   },
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "G-PIN-ZZ",
+   "kind": "pin_set",
+   "description": "Class ZZ pin gage set .011-.500 by .001",
+   "attrs": {
+    "min_in": 0.011,
+    "max_in": 0.5
+   },
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "G-CSK",
+   "kind": "countersink_gage",
+   "description": "Countersink diameter gage 82/90/100 deg",
+   "attrs": {},
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "G-CAL6",
+   "kind": "caliper",
+   "description": "0-6 in digital caliper (.0005 res)",
+   "attrs": {},
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "G-MIC1",
+   "kind": "micrometer",
+   "description": "0-1 in micrometer (.0001)",
+   "attrs": {},
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "G-BORE",
+   "kind": "bore_gage",
+   "description": "Dial bore gage .35-6 in (.0001)",
+   "attrs": {},
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "G-PROT",
+   "kind": "protractor",
+   "description": "Digital protractor (0.1 deg)",
+   "attrs": {},
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "G-RAD",
+   "kind": "radius_gage",
+   "description": "Radius gage set",
+   "attrs": {},
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  }
+ ],
+ "cutting_params": [
+  {
+   "tool_kind": "drill",
+   "material_family": "steel",
+   "machine_class": "*",
+   "surface_ft_min": 80,
+   "feed_in_rev": 0.004,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "drill",
+   "material_family": "aluminum",
+   "machine_class": "*",
+   "surface_ft_min": 250,
+   "feed_in_rev": 0.005,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "drill",
+   "material_family": "stainless",
+   "machine_class": "*",
+   "surface_ft_min": 40,
+   "feed_in_rev": 0.003,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "reamer",
+   "material_family": "steel",
+   "machine_class": "*",
+   "surface_ft_min": 50,
+   "feed_in_rev": 0.006,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "reamer",
+   "material_family": "aluminum",
+   "machine_class": "*",
+   "surface_ft_min": 150,
+   "feed_in_rev": 0.008,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "reamer",
+   "material_family": "stainless",
+   "machine_class": "*",
+   "surface_ft_min": 30,
+   "feed_in_rev": 0.004,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "tap",
+   "material_family": "steel",
+   "machine_class": "*",
+   "surface_ft_min": 30,
+   "feed_in_rev": null,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "tap",
+   "material_family": "aluminum",
+   "machine_class": "*",
+   "surface_ft_min": 60,
+   "feed_in_rev": null,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "tap",
+   "material_family": "stainless",
+   "machine_class": "*",
+   "surface_ft_min": 15,
+   "feed_in_rev": null,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "countersink",
+   "material_family": "steel",
+   "machine_class": "*",
+   "surface_ft_min": 50,
+   "feed_in_rev": 0.003,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "countersink",
+   "material_family": "aluminum",
+   "machine_class": "*",
+   "surface_ft_min": 150,
+   "feed_in_rev": 0.004,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "countersink",
+   "material_family": "stainless",
+   "machine_class": "*",
+   "surface_ft_min": 30,
+   "feed_in_rev": 0.002,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "counterbore",
+   "material_family": "steel",
+   "machine_class": "*",
+   "surface_ft_min": 50,
+   "feed_in_rev": 0.003,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "counterbore",
+   "material_family": "aluminum",
+   "machine_class": "*",
+   "surface_ft_min": 150,
+   "feed_in_rev": 0.004,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "counterbore",
+   "material_family": "stainless",
+   "machine_class": "*",
+   "surface_ft_min": 30,
+   "feed_in_rev": 0.002,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "spot_drill",
+   "material_family": "steel",
+   "machine_class": "*",
+   "surface_ft_min": 80,
+   "feed_in_rev": 0.003,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "spot_drill",
+   "material_family": "aluminum",
+   "machine_class": "*",
+   "surface_ft_min": 250,
+   "feed_in_rev": 0.004,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  },
+  {
+   "tool_kind": "spot_drill",
+   "material_family": "stainless",
+   "machine_class": "*",
+   "surface_ft_min": 40,
+   "feed_in_rev": 0.002,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0,
+   "approved_by": null
+  }
+ ],
+ "stock": [
+  {
+   "id": "STL-0.0598",
+   "material_family": "steel",
+   "spec": "ASTM A36 / A1011 HR P&O (synthetic)",
+   "form": "sheet",
+   "thickness_in": 0.0598,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 0.62,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-0.0747",
+   "material_family": "steel",
+   "spec": "ASTM A36 / A1011 HR P&O (synthetic)",
+   "form": "sheet",
+   "thickness_in": 0.0747,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 0.62,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-0.1046",
+   "material_family": "steel",
+   "spec": "ASTM A36 / A1011 HR P&O (synthetic)",
+   "form": "sheet",
+   "thickness_in": 0.1046,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 0.62,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-0.1345",
+   "material_family": "steel",
+   "spec": "ASTM A36 / A1011 HR P&O (synthetic)",
+   "form": "sheet",
+   "thickness_in": 0.1345,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 0.62,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-0.1875",
+   "material_family": "steel",
+   "spec": "ASTM A36 / A1011 HR P&O (synthetic)",
+   "form": "plate",
+   "thickness_in": 0.1875,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 0.62,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-0.25",
+   "material_family": "steel",
+   "spec": "ASTM A36 / A1011 HR P&O (synthetic)",
+   "form": "plate",
+   "thickness_in": 0.25,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 0.62,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-0.375",
+   "material_family": "steel",
+   "spec": "ASTM A36 / A1011 HR P&O (synthetic)",
+   "form": "plate",
+   "thickness_in": 0.375,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 0.62,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-0.5",
+   "material_family": "steel",
+   "spec": "ASTM A36 / A1011 HR P&O (synthetic)",
+   "form": "plate",
+   "thickness_in": 0.5,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 0.62,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-0.75",
+   "material_family": "steel",
+   "spec": "ASTM A36 / A1011 HR P&O (synthetic)",
+   "form": "plate",
+   "thickness_in": 0.75,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 0.62,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "AL-0.063",
+   "material_family": "aluminum",
+   "spec": "5052-H32 / 6061-T6 (synthetic)",
+   "form": "sheet",
+   "thickness_in": 0.063,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 3.1,
+   "density_lb_in3": 0.0975,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "AL-0.09",
+   "material_family": "aluminum",
+   "spec": "5052-H32 / 6061-T6 (synthetic)",
+   "form": "sheet",
+   "thickness_in": 0.09,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 3.1,
+   "density_lb_in3": 0.0975,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "AL-0.125",
+   "material_family": "aluminum",
+   "spec": "5052-H32 / 6061-T6 (synthetic)",
+   "form": "sheet",
+   "thickness_in": 0.125,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 3.1,
+   "density_lb_in3": 0.0975,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "AL-0.19",
+   "material_family": "aluminum",
+   "spec": "5052-H32 / 6061-T6 (synthetic)",
+   "form": "plate",
+   "thickness_in": 0.19,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 3.1,
+   "density_lb_in3": 0.0975,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "AL-0.25",
+   "material_family": "aluminum",
+   "spec": "5052-H32 / 6061-T6 (synthetic)",
+   "form": "plate",
+   "thickness_in": 0.25,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 3.1,
+   "density_lb_in3": 0.0975,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "AL-0.5",
+   "material_family": "aluminum",
+   "spec": "5052-H32 / 6061-T6 (synthetic)",
+   "form": "plate",
+   "thickness_in": 0.5,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 3.1,
+   "density_lb_in3": 0.0975,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "SS-0.0598",
+   "material_family": "stainless",
+   "spec": "304 2B (synthetic)",
+   "form": "sheet",
+   "thickness_in": 0.0598,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 2.8,
+   "density_lb_in3": 0.289,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "SS-0.1046",
+   "material_family": "stainless",
+   "spec": "304 2B (synthetic)",
+   "form": "sheet",
+   "thickness_in": 0.1046,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 2.8,
+   "density_lb_in3": 0.289,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "SS-0.1875",
+   "material_family": "stainless",
+   "spec": "304 2B (synthetic)",
+   "form": "plate",
+   "thickness_in": 0.1875,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 2.8,
+   "density_lb_in3": 0.289,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "SS-0.25",
+   "material_family": "stainless",
+   "spec": "304 2B (synthetic)",
+   "form": "plate",
+   "thickness_in": 0.25,
+   "width_in": 48,
+   "length_in": 96,
+   "price_lb": 2.8,
+   "density_lb_in3": 0.289,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "AL-BAR-1x2",
+   "material_family": "aluminum",
+   "spec": "6061-T6511 flat bar (synthetic)",
+   "form": "bar",
+   "thickness_in": 2,
+   "width_in": 1,
+   "length_in": 144,
+   "price_lb": 3.4,
+   "density_lb_in3": 0.0975,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-BAR-1x2",
+   "material_family": "steel",
+   "spec": "1018 CF flat bar (synthetic)",
+   "form": "bar",
+   "thickness_in": 2,
+   "width_in": 1,
+   "length_in": 144,
+   "price_lb": 0.95,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "AL-BAR-2x3",
+   "material_family": "aluminum",
+   "spec": "6061-T6511 flat bar (synthetic)",
+   "form": "bar",
+   "thickness_in": 3,
+   "width_in": 2,
+   "length_in": 144,
+   "price_lb": 3.4,
+   "density_lb_in3": 0.0975,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-BAR-2x3",
+   "material_family": "steel",
+   "spec": "1018 CF flat bar (synthetic)",
+   "form": "bar",
+   "thickness_in": 3,
+   "width_in": 2,
+   "length_in": 144,
+   "price_lb": 0.95,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "AL-BAR-2x4",
+   "material_family": "aluminum",
+   "spec": "6061-T6511 flat bar (synthetic)",
+   "form": "bar",
+   "thickness_in": 4,
+   "width_in": 2,
+   "length_in": 144,
+   "price_lb": 3.4,
+   "density_lb_in3": 0.0975,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-BAR-2x4",
+   "material_family": "steel",
+   "spec": "1018 CF flat bar (synthetic)",
+   "form": "bar",
+   "thickness_in": 4,
+   "width_in": 2,
+   "length_in": 144,
+   "price_lb": 0.95,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "AL-BAR-3x4",
+   "material_family": "aluminum",
+   "spec": "6061-T6511 flat bar (synthetic)",
+   "form": "bar",
+   "thickness_in": 4,
+   "width_in": 3,
+   "length_in": 144,
+   "price_lb": 3.4,
+   "density_lb_in3": 0.0975,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  },
+  {
+   "id": "STL-BAR-3x4",
+   "material_family": "steel",
+   "spec": "1018 CF flat bar (synthetic)",
+   "form": "bar",
+   "thickness_in": 4,
+   "width_in": 3,
+   "length_in": 144,
+   "price_lb": 0.95,
+   "density_lb_in3": 0.2836,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data"
+  }
+ ],
+ "allowances": [
+  {
+   "method": "ream",
+   "material_family": "steel",
+   "dia_min_in": 0.0,
+   "dia_max_in": 0.25,
+   "stock_on_dia_in": 0.01,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "ream",
+   "material_family": "steel",
+   "dia_min_in": 0.25,
+   "dia_max_in": 0.5,
+   "stock_on_dia_in": 0.015,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "ream",
+   "material_family": "steel",
+   "dia_min_in": 0.5,
+   "dia_max_in": 1.0,
+   "stock_on_dia_in": 0.02,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "bore",
+   "material_family": "steel",
+   "dia_min_in": 0.5,
+   "dia_max_in": 3.0,
+   "stock_on_dia_in": 0.03,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "ream",
+   "material_family": "aluminum",
+   "dia_min_in": 0.0,
+   "dia_max_in": 0.25,
+   "stock_on_dia_in": 0.01,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "ream",
+   "material_family": "aluminum",
+   "dia_min_in": 0.25,
+   "dia_max_in": 0.5,
+   "stock_on_dia_in": 0.015,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "ream",
+   "material_family": "aluminum",
+   "dia_min_in": 0.5,
+   "dia_max_in": 1.0,
+   "stock_on_dia_in": 0.02,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "bore",
+   "material_family": "aluminum",
+   "dia_min_in": 0.5,
+   "dia_max_in": 3.0,
+   "stock_on_dia_in": 0.03,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "ream",
+   "material_family": "stainless",
+   "dia_min_in": 0.0,
+   "dia_max_in": 0.25,
+   "stock_on_dia_in": 0.01,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "ream",
+   "material_family": "stainless",
+   "dia_min_in": 0.25,
+   "dia_max_in": 0.5,
+   "stock_on_dia_in": 0.015,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "ream",
+   "material_family": "stainless",
+   "dia_min_in": 0.5,
+   "dia_max_in": 1.0,
+   "stock_on_dia_in": 0.02,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  },
+  {
+   "method": "bore",
+   "material_family": "stainless",
+   "dia_min_in": 0.5,
+   "dia_max_in": 3.0,
+   "stock_on_dia_in": 0.03,
+   "source": "synthetic seed - placeholder for site qualification, not manufacturer data",
+   "qualified": 0
+  }
+ ]
+}
