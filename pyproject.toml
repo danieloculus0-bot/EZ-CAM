@@ -17,5 +17,8 @@ test = ["pytest>=8"]
 [tool.setuptools.packages.find]
 include = ["ezcam*"]
 
+[tool.setuptools.package-data]
+ezcam = ["data/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

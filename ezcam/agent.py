@@ -49,6 +49,12 @@ OPERATIONS = [
          "breakthrough_mm, clearance_mm}", "tap": "omitted, or {designation, major_diameter_mm, pitch_mm, "
          "surface_m_min, lead_mm}", "machine": "machine profile object or omitted", "drawing": _DRAWING},
         ["version", "operation", "plan", "listings"], human="DRILL AND TAP HOLE PATTERN"),
+    _op("plan_manufacturing", "Choose process, stock, machines, tooling and sequence for a whole part from its "
+        "drawing requirements; return ezcam.manufacturing_plan.v1 with shop-ready operations, alternatives and "
+        "economics.", "planning",
+        {"part": "ezcam.part_requirements.v1 (inches)", "capability_db": "path to capability.db or omitted for the "
+         "local default", "config": "optional judgment thresholds (see ezcam.judgment.DEFAULT_CONFIG)"},
+        ["version", "operation", "plan"], human="PLAN THIS PART"),
     _op("validate_plan", "Check a process plan against every contract rule.", "inspection",
         {"plan": "ezcam.process_plan.v1"}, ["version", "operation", "valid", "errors"], status="qualified"),
     _op("setup_sheet", "Derive the operator setup sheet from a valid plan.", "documentation",
@@ -70,8 +76,8 @@ def manifest() -> dict:
             {"kind": "cli", "command": "python -m ezcam.agent --capabilities", "stdout": "this manifest"},
         ],
         "request_envelope": {"version": 1, "operation": "<operation id>"},
-        "units": {"length": "mm", "feed": "mm/min", "time": "min", "angle": "deg"},
-        "contracts": ["ezcam.process_plan.v1", "ezcam.setup_sheet.v1", "ezcam.estimate_variance.v1",
+        "units": {"length": "mm (plan_manufacturing: inches)", "feed": "mm/min", "time": "min", "angle": "deg"},
+        "contracts": ["ezcam.process_plan.v1", "ezcam.part_requirements.v1", "ezcam.manufacturing_plan.v1", "ezcam.setup_sheet.v1", "ezcam.estimate_variance.v1",
                       "consumes axiom.machine_performance_feedback.v1"],
         "safety": "Every operation is read-only. No plan or program is released for production.",
         "operations": OPERATIONS,
@@ -117,6 +123,10 @@ def execute(request: Any) -> dict:
         out = plan_holes(part_number=part["part_number"], revision=part["revision"], stock=stock, holes=holes,
                          drill=drill, tap=tap, machine=body.get("machine"), drawing=body.get("drawing"))
         return {**receipt, **out}
+    if operation == "plan_manufacturing" and {"part"} <= set(body) <= {"part", "capability_db", "config"}:
+        from .capability import CapabilityDB
+        from .judgment import plan_part
+        return {**receipt, "plan": plan_part(body["part"], CapabilityDB(body.get("capability_db")), body.get("config"))}
     if operation == "validate_plan" and set(body) == {"plan"}:
         errors = validation_errors(body["plan"])
         return {**receipt, "valid": not errors, "errors": errors}

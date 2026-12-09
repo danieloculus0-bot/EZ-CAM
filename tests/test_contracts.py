@@ -1,3 +1,4 @@
+import sys
 """PDF-to-production contract tests. All data is synthetic."""
 import ast
 import copy
@@ -178,7 +179,7 @@ class CapabilityManifest(unittest.TestCase):
         self.assertEqual(agent.manifest()["contract"], "axiom-capability/1")
         self.assertTrue(all(op["effect"] == "read" for op in agent.manifest()["operations"]))
 
-    def test_operations_return_declared_receipts_and_refuse_unknown_input(self):
+    def test_operations_return_declared_receipts_and_refuse_unknown_input(self):  # noqa: C901
         doc = agent.execute({"version": 1, "operation": "plan_facing",
                              "part": {"part_number": "DEMO-100", "revision": "A"},
                              "setup": {"width_mm": 50, "height_mm": 40, "facing_allowance_mm": 0.5}})["plan"]
@@ -191,6 +192,7 @@ class CapabilityManifest(unittest.TestCase):
                            "holes": [{"x_mm": -30, "y_mm": -20}, {"x_mm": 30, "y_mm": 20}],
                            "drill": {"diameter_mm": 5, "point_angle_deg": 118, "surface_m_min": 60,
                                      "feed_mm_rev": 0.1, "breakthrough_mm": 1, "clearance_mm": 5}},
+            "plan_manufacturing": {"part": _synthetic_part(), "capability_db": _tmp_db()},
             "validate_plan": {"plan": doc},
             "setup_sheet": {"plan": doc},
             "compare_feedback": {"plan": doc, "feedback": feedback(doc)},
@@ -212,3 +214,14 @@ class CapabilityManifest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _synthetic_part():
+    sys.path.insert(0, str(Path(__file__).parent))
+    import judgment_scenarios
+    return judgment_scenarios.knee_tap()
+
+
+def _tmp_db():
+    import tempfile
+    return str(Path(tempfile.mkdtemp()) / "capability.db")
