@@ -59,12 +59,11 @@ class Judgment(unittest.TestCase):
 
     def test_loose_threshold_and_basis_are_configurable(self):
         db, tmp_path = self.db, self.tmp_path
-        part = S.loose_clearance()  # H2 is +.015/-.005: total .020 (loose by total), per side .015
-        assert dec(plan_part(part, db), "H2")["method"] == "laser"
+        part = S.loose_clearance()  # H2 is +.015/-.005: total .020 (laser band), per side .015 (red flag)
+        assert dec(plan_part(part, db), "H2")["band"] == "laser"
         per_side = plan_part(part, db, {"loose_hole_tolerance_basis": "per_side"})
-        assert "per side" in dec(per_side, "H2")["tolerance_class"] and "tight" in dec(per_side, "H2")["tolerance_class"]
-        assert dec(per_side, "H2")["method"] == "laser"  # still within demonstrated laser capability at .25 in
-
+        assert dec(per_side, "H2")["band"] == "red_flag" and per_side["status"] == "red_flag_review"
+        assert dec(per_side, "H2")["limits"]["lower"] == 0.526 and dec(per_side, "H2")["limits"]["upper"] == 0.546
 
     # ---------- 1. 3/16 flat plate: laser from 3/16 stock, never machined down
     def test_flat_316_plate_is_laser_cut_from_316_stock(self):
@@ -110,12 +109,45 @@ class Judgment(unittest.TestCase):
         assert "sheet 1, view B, zone C3" in text(p, "KNEE_MILL")
 
 
-    def test_tight_hole_in_thin_material_stays_on_laser_when_demonstrated(self):
+    def test_plus_minus_004_is_machining_band_even_when_laser_could_hold_it(self):
         db, tmp_path = self.db, self.tmp_path
-        p = plan_part(S.thin_tight_laser_ok(), db)
-        assert dec(p, "H1")["method"] == "laser" and "demonstrated laser capability" in dec(p, "H1")["reason"]
-        assert "KNEE_MILL" not in wcs(p)
+        p = plan_part(S.thin_tight_laser_ok(), db)  # ±.004 -> .008 total
+        assert dec(p, "H1")["band"] == "machine" and dec(p, "H1")["method"] != "laser"
+        assert any("machining band" in a["rejected"] for a in dec(p, "H1")["alternatives"])
+        assert "KNEE_MILL" in wcs(p)
 
+    def test_tolerance_band_boundaries(self):
+        db, tmp_path = self.db, self.tmp_path
+        cases = [({"lower": 0.300, "upper": 0.320}, "laser"),       # exactly .020
+                 ({"lower": 0.300, "upper": 0.3199}, "red_flag"),   # .0199
+                 ({"lower": 0.300, "upper": 0.3101}, "red_flag"),   # .0101
+                 ({"lower": 0.300, "upper": 0.310}, "machine"),     # exactly .010
+                 ({"nominal": 0.3125, "plus": 0.005, "minus": 0.005}, "machine"),  # ±.005
+                 ({"nominal": 0.3125, "plus": 0.002, "minus": 0.002}, "machine")]  # ±.002
+        for spec, expected in cases:
+            part = S.thin_tight_laser_ok()
+            part["features"][0]["diameter"] = spec
+            d = dec(plan_part(part, db), "H1")
+            assert d["band"] == expected, (spec, d["band"])
+            if expected == "machine":
+                assert d["method"] != "laser", spec
+        # thresholds stay configurable
+        part = S.thin_tight_laser_ok()
+        part["features"][0]["diameter"] = {"lower": 0.300, "upper": 0.315}
+        assert dec(plan_part(part, db, {"loose_hole_tolerance_in": 0.015}), "H1")["band"] == "laser"
+
+    def test_red_flag_band_evaluates_laser_against_machining(self):
+        db, tmp_path = self.db, self.tmp_path
+        thin = S.thin_tight_laser_ok()   # .125 aluminum, demonstrated laser .006
+        thin["features"][0]["diameter"] = {"lower": 0.370, "upper": 0.385}   # .015 total
+        p = plan_part(thin, db)
+        d = dec(p, "H1")
+        assert d["band"] == "red_flag" and d["method"] == "laser" and "red-flag band" in d["reason"]
+        assert p["status"] == "red_flag_review" and p["red_flags"]
+        thick = S.thick_precision()      # .5 plate: red flag over .250 goes to machining
+        thick["features"][0]["diameter"] = {"lower": 0.500, "upper": 0.515}
+        d = dec(plan_part(thick, db), "P1")
+        assert d["band"] == "red_flag" and d["method"] != "laser"
 
     # ---------- 5. standalone tapping on the knee mill with laser pilots
     def test_standalone_tapping_goes_to_knee_mill(self):

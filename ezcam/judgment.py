@@ -34,9 +34,13 @@ SCHEMA_OUT = "ezcam.manufacturing_plan.v1"
 IN_PER_MIN_TO_RPM = 12 / math.pi  # rpm = sfm * 12 / (pi * D)
 
 DEFAULT_CONFIG = {
-    # A hole is "loose" when its tolerance >= this value. basis "total_width": upper - lower;
-    # "per_side": the larger of (upper - nominal, nominal - lower). Owner default: .020, total width.
+    # Owner decision bands on hole tolerance (2026-12-09). basis "total_width" = upper - lower (provisional,
+    # pending owner confirmation); "per_side" = larger of (upper - nominal, nominal - lower).
+    #   width >= loose_hole_tolerance_in            -> laser by default when capable
+    #   machining_band_max_in < width < loose       -> RED FLAG: mandatory laser-versus-machining evaluation
+    #   width <= machining_band_max_in               -> machine to final size (laser undersize evaluated)
     "loose_hole_tolerance_in": 0.020,
+    "machining_band_max_in": 0.010,
     "loose_hole_tolerance_basis": "total_width",
     # Tighter holes in material thicker than this get secondary machining evaluated.
     "thick_material_threshold_in": 0.250,
@@ -99,6 +103,11 @@ class Ctx:
     holds: list = field(default_factory=list)
     data_notes: set = field(default_factory=set)
     estimates: list = field(default_factory=list)
+    red_flags: list = field(default_factory=list)
+
+    def flag(self, text: str):
+        if text not in self.red_flags:
+            self.red_flags.append(text)
 
     @property
     def family(self):
@@ -168,6 +177,19 @@ def laser_capability(ctx: Ctx, dia: float):
     if tol is None:
         why.append(f"no demonstrated laser hole capability recorded at {fmt(T)} in")
     return not why, tol, m, why
+
+
+def band(ctx: Ctx, lim: dict) -> str:
+    """'laser', 'red_flag' or 'machine' from the configured tolerance bands (limits are never altered)."""
+    if lim["lower"] is None:
+        return "untoleranced"
+    basis = ctx.cfg["loose_hole_tolerance_basis"]
+    w = lim["total_width"] if basis == "total_width" else lim["per_side"]
+    if w >= ctx.cfg["loose_hole_tolerance_in"] - 1e-9:
+        return "laser"
+    if w <= ctx.cfg["machining_band_max_in"] + 1e-9:
+        return "machine"
+    return "red_flag"
 
 
 def loose(ctx: Ctx, lim: dict) -> bool:
@@ -267,37 +289,49 @@ def decide_hole(ctx: Ctx, f: dict) -> dict:
         ctx.hold(f"{f['id']}: Ø{fmt(lim['nominal'])} has no tolerance and the drawing states no general "
                  f"tolerance for it; resolve before routing")
     form = ctx.part["form"]
-    is_loose = loose(ctx, lim)
+    b = band(ctx, lim)
+    is_loose = b == "laser"
     basis = ctx.cfg["loose_hole_tolerance_basis"]
-    d["tolerance_class"] = (f"{'loose' if is_loose else 'tight'} ({basis.replace('_', ' ')} "
-                            f"{fmt(lim['total_width'] if basis == 'total_width' else lim['per_side'] or 0)} vs "
-                            f"threshold {fmt(ctx.cfg['loose_hole_tolerance_in'])})") if lim["lower"] is not None else "untoleranced"
+    w = lim["total_width"] if basis == "total_width" else lim["per_side"]
+    d["band"] = b
+    d["tolerance_class"] = (f"{b.replace('_', ' ')} band ({basis.replace('_', ' ')} {fmt(w or 0)}; laser >= "
+                            f"{fmt(ctx.cfg['loose_hole_tolerance_in'])}, machine <= "
+                            f"{fmt(ctx.cfg['machining_band_max_in'])}, red flag between)") if b != "untoleranced" else b
+    if b == "red_flag":
+        ctx.flag(f"{f['id']}: Ø{fmt_lim(lim)} ({basis.replace('_', ' ')} {fmt(w)}) is between the machining and laser "
+                 f"bands; laser-versus-machining evaluated below, confirm the choice")
     if form == "block":
         return _machined_hole(ctx, f, d, lim, from_solid=True)
     ok, ltol, laser, why = laser_capability(ctx, lim["nominal"])
     thick = ctx.T > ctx.cfg["thick_material_threshold_in"]
     after_form = bool(f.get("after_forming"))
-    if lim["lower"] is not None and ok and not after_form and (is_loose or ltol <= lim["total_width"] + 1e-9):
-        reason = ("loose hole and the laser can cut it" if is_loose else
-                  f"tight hole, but demonstrated laser capability {fmt(ltol)} total at {fmt(ctx.T)} in "
-                  f"is within the {fmt(lim['total_width'])} band")
-        if not is_loose and thick:
-            reason += "; secondary machining evaluated and not needed"
-        d.update(method="laser", reason=reason)
-        d["steps"].append({"wc": "LASER", "action": "laser", "dia": lim["nominal"], "lim": lim})
-        d["alternatives"].append({"method": "drill on knee mill", "rejected": "adds a setup and handling the "
-                                  "tolerance does not require"})
-        return d
     if lim["lower"] is None:
         d.update(method="hold", reason="no tolerance")
+        return d
+    if b == "machine":
+        d["alternatives"].append({"method": "laser to size", "rejected": f"{basis.replace('_', ' ')} {fmt(w)} is in "
+                                  f"the machining band (<= {fmt(ctx.cfg['machining_band_max_in'])}); owner default is "
+                                  f"machining to final size"})
+        return _machined_hole(ctx, f, d, lim, from_solid=False)
+    laser_fits = ok and not after_form and (is_loose or ltol <= lim["total_width"] + 1e-9) and \
+        not (b == "red_flag" and thick)
+    if laser_fits:
+        reason = ("laser band and the laser can cut it" if is_loose else
+                  f"red-flag band: demonstrated laser capability {fmt(ltol)} total at {fmt(ctx.T)} in fits the "
+                  f"{fmt(lim['total_width'])} band, so laser is chosen over a machining setup")
+        d.update(method="laser", reason=reason)
+        d["steps"].append({"wc": "LASER", "action": "laser", "dia": lim["nominal"], "lim": lim})
+        d["alternatives"].append({"method": "machine to size", "rejected": "adds a setup and handling the "
+                                  "tolerance does not require" if is_loose else
+                                  "demonstrated laser capability holds the band without a secondary setup"})
         return d
     if is_loose and not ok:
         d["alternatives"].append({"method": "laser", "rejected": "; ".join(why)})
         return _machined_hole(ctx, f, d, lim, from_solid=True)
-    # tight: evaluate secondary machining (always for > threshold; for thinner material only when the laser's
-    # demonstrated capability is insufficient)
     d["alternatives"].append({"method": "laser to size", "rejected": "; ".join(why) if why else
                               ("finished after forming to avoid distortion" if after_form else
+                               f"red-flag band in material over {fmt(ctx.cfg['thick_material_threshold_in'])} in"
+                               if thick and b == "red_flag" else
                                f"demonstrated laser capability {fmt(ltol)} total exceeds the {fmt(lim['total_width'])} band")})
     return _machined_hole(ctx, f, d, lim, from_solid=False)
 
@@ -684,11 +718,12 @@ def plan_part(part: dict, db, config: dict | None = None) -> dict:
         "operations": ops,
         "holds": ctx.holds,
         "estimates": ctx.estimates,
+        "red_flags": ctx.red_flags,
     }
     plan["economics"] = economics(ctx, plan)
     plan["findings"] = routing_findings(plan)
     plan["status"] = "blocked" if ctx.holds or any(f["severity"] == "reject" for f in plan["findings"]) else \
-        "review_required"
+        "red_flag_review" if ctx.red_flags else "review_required"
     return plan
 
 
