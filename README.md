@@ -8,9 +8,8 @@ EZ CAM is an experimental, local-first CNC machining workbench built to make CAM
 
 ## Free browser workbench (GitHub Pages)
 
-**Expected public URL (after one-time Pages activation):** https://danieloculus0-bot.github.io/EZ-CAM/
 
-This static site is staged for publication from `web/` by `.github/workflows/pages.yml` only after JavaScript checks and deterministic synthetic tests pass. **One-time prerequisite:** In GitHub, open this repository's **Settings > Pages > Build and deployment > Source**, select **GitHub Actions**, then rerun **Verify and publish EZ CAM browser lab** from the Actions tab. The repository's workflow token cannot create the Pages site itself. Every push affecting the browser workbench triggers verification and deployment automatically. The desktop Python application is independent and still needed for actual local STEP import; the browser only uses fictional stock.
+The browser workbench is an internal development preview. The desktop Python application is independent and remains necessary for local STEP import.
 
 The public workbench includes:
 - Seven **generic, unconfigured** manufacturer profiles: Bystronic and Accurpress for press brakes; Hurco, Fadal and Doosan for 3-axis milling; HK and TRUMPF for laser cutting. These are brand categories, **not** validated equipment models, company assets, or controller settings.
@@ -24,7 +23,7 @@ The public workbench includes:
 
 ## Brake simulation preview
 
-On the [EZ CAM main browser workbench](https://danieloculus0-bot.github.io/EZ-CAM/), choose Bystronic or Accurpress to access the embedded section simulator, sequence search, shared estimate and bend playback without leaving the page. The standalone [brake simulation lab](https://danieloculus0-bot.github.io/EZ-CAM/brake-lab.html) is still available for a dedicated large view. It builds on the Bystronic/Accurpress process-family choices already in EZ CAM; those are unconfigured brand labels, not actual equipment models. [Scope, assumptions and next milestones](docs/BRAKE_SIMULATION.md).
+On the EZ CAM main browser workbench, choose Bystronic or Accurpress to access the embedded section simulator, sequence search, shared estimate and bend playback without leaving the page. The standalone brake simulation lab is still available for a dedicated large view. It builds on the Bystronic/Accurpress process-family choices already in EZ CAM; those are unconfigured brand labels, not actual equipment models. [Scope, assumptions and next milestones](docs/BRAKE_SIMULATION.md).
 
 ## Run it on Windows
 
