@@ -1,4 +1,6 @@
 import {simulateBrakeSection,rankBendSequences} from "./brake-sim.mjs";
+import {compareFormingReview,formingText,isLocal,readLocalFormingReview} from "./forming-review.mjs";
+let formingReceipt=null,formingReview=null;
 const $=id=>document.getElementById(id);
 const NS="http://www.w3.org/2000/svg";
 const sample={
@@ -99,6 +101,8 @@ function display(){
   "Status: "+simulation.status+"\n"+
   "Machine verified: NO. BEAN connection: NO.\n"+
   "No actual tooling, gauge, tonnage, 3D machine solids or CNC export.";
+ formingReview=formingReceipt?compareFormingReview(formingReceipt,simulation.config):null;
+ $("forming-status").textContent=formingText(formingReview);
  $("brake-export").disabled=false;
  draw();
 }
@@ -123,10 +127,23 @@ function run(optimize=false){
  }
 }
 function reset(){
+ formingReceipt=null;formingReview=null;$("forming-json").value="";$("forming-status").textContent="";
  $("brake-input").value=JSON.stringify(sample,null,2);
  $("brake-machine").value="bystronic";
  run();
 }
+$("local-forming-import").hidden=!isLocal(location.hostname);
+$("forming-json").addEventListener("change",async()=>{
+ formingReceipt=null;formingReview=null;$("brake-export").disabled=true;
+ try{
+  formingReceipt=await readLocalFormingReview($("forming-json").files[0],location.hostname);
+  $("forming-status").textContent="AXIOM receipt loaded. Check section inputs and simulate.";
+ }catch(error){$("forming-status").textContent=error.message;}
+});
+$("forming-clear").addEventListener("click",()=>{
+ formingReceipt=null;formingReview=null;$("forming-json").value="";$("forming-status").textContent="";
+ $("brake-export").disabled=true;
+});
 $("brake-sim").addEventListener("click",()=>run());
 $("brake-opt").addEventListener("click",()=>run(true));
 $("brake-reset").addEventListener("click",reset);
@@ -135,7 +152,7 @@ $("brake-export").addEventListener("click",()=>{
  if(!simulation)return;
  const evidence={schema:"ezcam.brake_review_evidence.v1",status:"GEOMETRY_ONLY",
   machine_brand_reference:$("brake-machine").value,
-  machine_model:null,tooling_validated:false,bean_connected:false,
+  machine_model:null,tooling_validated:false,bean_connected:false,forming_review:formingReview,
   simulation,sequence_search:ranking?{
    candidates_tested:ranking.candidates_tested,
    selection_basis:ranking.selection_basis,top_candidates:ranking.top_candidates
@@ -147,6 +164,7 @@ $("brake-export").addEventListener("click",()=>{
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 $("brake-input").addEventListener("change",()=>{
+ formingReview=null;if(formingReceipt)$("forming-status").textContent="AXIOM receipt loaded. Re-run simulation.";
  $("brake-export").disabled=true;simulation=null;ranking=null;
  $("brake-frame").disabled=true;
  $("brake-result").textContent="Inputs changed. Re-run simulation.";
