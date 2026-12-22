@@ -5,6 +5,7 @@
  */
 import {machineById,estimateProcess} from "./machines.mjs";
 import {simulateBrakeSection,rankBendSequences} from "./brake-sim.mjs";
+import {compareFormingReview} from "./forming-review.mjs";
 
 export const DEFAULT_BRAKE_SECTION=Object.freeze({
  length_mm:180,
@@ -16,7 +17,7 @@ export const DEFAULT_BRAKE_SECTION=Object.freeze({
  obstacles:Object.freeze([])
 });
 
-export function buildBrakeOperation(machineId,section,quote,{optimize=false,candidate_limit=48}={}){
+export function buildBrakeOperation(machineId,section,quote,{optimize=false,candidate_limit=48,forming_receipt=null}={}){
  const machine=machineById(machineId);
  if(machine.family!=="brake")throw Error("Choose a press-brake family before simulating bends");
  const ranking=optimize?rankBendSequences(section,{candidate_limit}):null;
@@ -30,7 +31,8 @@ export function buildBrakeOperation(machineId,section,quote,{optimize=false,cand
   machine_verified:false,
   bean_connected:false,
   production_approved:false,
-  source:"editable_synthetic_section",
+  source:forming_receipt?"editable_section_with_local_forming_receipt":"editable_synthetic_section",
+  forming_review:forming_receipt?compareFormingReview(forming_receipt,simulation.config):null,
   collision_scope:simulation.collision_scope,
   simulation,
   sequence_search:ranking?{

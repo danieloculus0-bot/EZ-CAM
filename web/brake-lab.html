@@ -52,6 +52,7 @@
  <label>Machine family (reference only)<select id="brake-machine">
  <option value="bystronic">Bystronic · unconfigured</option><option value="accurpress">Accurpress · unconfigured</option></select></label>
  <p class="fine">This simulator does not infer tooling, ram geometry, tonnage, backgauges or controller settings from a manufacturer name.</p>
+ <div id="local-forming-import" hidden><label>AXIOM forming review (local JSON)<input type="file" id="forming-json" accept=".json"></label><button type="button" class="secondary" id="forming-clear">Clear tooling review</button><pre id="forming-status" class="brake-evidence"></pre></div>
  <label for="brake-input">Section geometry JSON, millimeters</label>
  <textarea id="brake-input" class="brake-lab-textarea" spellcheck="false" aria-label="Flat section bend and obstacle definition"></textarea>
  <p class="fine">Bends are parallel lines across a constant-width strip. Position is measured from the left flat edge; positive/negative angle controls fold direction. Each optional obstacle is an <strong>invented</strong> 2D rectangle in the local coordinate system of the active bend. The solver uses ideal sharp hinges and a thickness-based proximity check.</p>

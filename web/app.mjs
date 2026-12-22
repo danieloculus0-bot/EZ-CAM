@@ -3,12 +3,13 @@ import {UNIT_FIELDS,UNIT_LABELS,toMm,fromMm,convertDisplay,displayNumber} from "
 import {inferFacingTool} from "./tool-inference.mjs";
 import {machineById,MACHINE_FAMILIES,estimateProcess} from "./machines.mjs";
 import {buildBrakeOperation,DEFAULT_BRAKE_SECTION} from "./brake-workflow.mjs";
+import {formingText,isLocal,readLocalFormingReview} from "./forming-review.mjs";
 const $=id=>document.getElementById(id);
 const val=id=>Number($(id).value);
 const fmt=(n,d=2)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
 const money=n=>Number(n).toLocaleString("en-US",{style:"currency",currency:"USD"});
 let activePlan=null,activeEstimate=null,activeInference=null,anim=null;
-let activeBrakeSimulation=null,activeBrakeRanking=null,activeBrakeOptimization=false;
+let activeBrakeSimulation=null,activeBrakeRanking=null,activeBrakeOptimization=false,formingReceipt=null;
 let currentUnits="mm"; // HTML starts from canonical-mm examples.
 const metric=id=>toMm(val(id),currentUnits);
 const shown=(mm,d=4)=>displayNumber(mm,currentUnits,d);
@@ -39,6 +40,7 @@ const canvas=$("preview"),ctx=canvas.getContext("2d");
 function selected(){return machineById($("machine").value);}
 function explain(message,error=false){$("result").textContent=message;$("result").classList.toggle("error",error);}
 function clearResults(){
+ if(formingReceipt)$("forming-status").textContent="AXIOM receipt loaded. Re-run simulation.";
  activePlan=null;activeEstimate=null;
  activeBrakeSimulation=null;activeBrakeRanking=null;activeBrakeOptimization=false;
  $("brake-evidence").textContent="A bend simulation has not been generated.";
@@ -116,10 +118,11 @@ function build(){
    const section=JSON.parse($("brake-geometry").value);
    const run=buildBrakeOperation(m.id,section,{
     ...q,seconds_per_bend:val("bendtime"),handling_seconds:val("handling")
-   },{optimize:activeBrakeOptimization,candidate_limit:48});
+   },{optimize:activeBrakeOptimization,candidate_limit:48,forming_receipt:formingReceipt});
    activeBrakeSimulation=run.simulation;
    activeBrakeRanking=run.ranking;
    activeEstimate=run.estimate;
+   $("forming-status").textContent=formingText(run.estimate.brake_review.forming_review);
    $("bends").value=String(run.simulation.config.bends.length);
    $("listing").disabled=true;
    const checked=run.simulation.metrics.collision_frames;
@@ -301,9 +304,21 @@ $("infer").addEventListener("click",infer);
 $("calculate").addEventListener("click",()=>{activeBrakeOptimization=false;build();});
 $("brake-optimize").addEventListener("click",()=>{activeBrakeOptimization=true;build();});
 $("brake-reset").addEventListener("click",()=>{
+ formingReceipt=null;$("forming-json").value="";$("forming-status").textContent="";
  $("brake-geometry").value=JSON.stringify(DEFAULT_BRAKE_SECTION,null,2);
  $("bends").value=String(DEFAULT_BRAKE_SECTION.bends.length);
  clearResults();explain("Synthetic brake section restored. Re-run simulation.");
+});
+$("local-forming-import").hidden=!isLocal(location.hostname);
+$("forming-json").addEventListener("change",async()=>{
+ formingReceipt=null;clearResults();
+ try{
+  formingReceipt=await readLocalFormingReview($("forming-json").files[0],location.hostname);
+  $("forming-status").textContent="AXIOM receipt loaded. Check section inputs and simulate.";
+ }catch(error){$("forming-status").textContent=error.message;}
+});
+$("forming-clear").addEventListener("click",()=>{
+ formingReceipt=null;$("forming-json").value="";$("forming-status").textContent="";clearResults();
 });
 $("export").addEventListener("click",exportEstimate);
 $("listing").addEventListener("click",exportListing);

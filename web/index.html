@@ -71,6 +71,7 @@
       <section class="panel" id="brake-fields" hidden>
         <h2><span>02</span> PRESS BRAKE · BEND GEOMETRY</h2>
         <p class="fine">The brake simulator is built into EZ CAM. Edit a flat 2D section, then use <strong>SIMULATE + ESTIMATE</strong> below or <strong>SEARCH BEND SEQUENCES</strong> to compare bend orders. The same geometry drives the cost estimate and the main preview.</p>
+        <div id="local-forming-import" hidden><label>AXIOM forming review (local JSON)<input type="file" id="forming-json" accept=".json"></label><button id="forming-clear" type="button" class="secondary">Clear tooling review</button><p id="forming-status" role="status"></p></div>
         <label for="brake-geometry">Flat section / bend list (JSON, <strong>mm</strong>)</label>
         <textarea id="brake-geometry" rows="13" spellcheck="false" aria-label="Flat section geometry and bend definitions in millimeters"></textarea>
         <p class="fine">Section geometry stays in mm even if the display-unit selector is inches. This is an idealized strip with parallel bend axes, not a 3D CAD or machine model. Optional 2D rectangular obstruction envelopes are supported.</p>
